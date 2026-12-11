@@ -1,8 +1,10 @@
-# Stillnote
+# Notica
 
 A quiet, mobile-first notes and task app built with Expo and React Native for iOS and Android.
 
 ## Get started
+
+Use Node.js 22.13 or newer (or 24.3 or newer); Expo SDK 58 does not support Node 23.
 
 ```sh
 npm install

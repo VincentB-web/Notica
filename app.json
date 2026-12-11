@@ -1,16 +1,16 @@
 {
   "expo": {
-    "name": "Stillnote",
-    "slug": "stillnote",
+    "name": "Notica",
+    "slug": "notica",
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
-    "ios": { "supportsTablet": true, "bundleIdentifier": "com.stillnote.app" },
-    "android": { "package": "com.stillnote.app", "adaptiveIcon": { "backgroundColor": "#F7F6F2" } },
+    "ios": { "supportsTablet": true, "bundleIdentifier": "com.notica.app" },
+    "android": { "package": "com.notica.app", "adaptiveIcon": { "backgroundColor": "#F7F6F2" } },
     "plugins": [
       "expo-notifications",
-      ["expo-image-picker", { "photosPermission": "Stillnote uses your photos to add images to notes." }]
+      ["expo-image-picker", { "photosPermission": "Notica uses your photos to add images to notes." }]
     ]
   }
 }

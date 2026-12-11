@@ -1,7 +1,8 @@
 {
-  "name": "stillnote",
+  "name": "notica",
   "version": "1.0.0",
   "private": true,
+  "engines": { "node": ">=22.13.0 <23 || >=24.3.0 <25 || >=26.0.0" },
   "main": "node_modules/expo/AppEntry.js",
   "scripts": {
     "start": "expo start",
@@ -13,17 +14,17 @@
   "dependencies": {
     "@expo/vector-icons": "^15.0.3",
     "@react-native-async-storage/async-storage": "^2.2.0",
-    "expo": "~54.0.0",
-    "expo-image-picker": "~17.0.8",
-    "expo-notifications": "~0.32.12",
-    "expo-status-bar": "~3.0.9",
-    "react": "19.1.0",
-    "react-native": "0.81.5",
-    "react-native-safe-area-context": "~5.6.0",
-    "react-native-svg": "15.12.1"
+    "expo": "~58.0.0",
+    "expo-image-picker": "~58.0.10",
+    "expo-notifications": "~58.1.11",
+    "expo-status-bar": "~58.0.6",
+    "react": "19.3.0",
+    "react-native": "0.88.0",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-svg": "15.16.0"
   },
   "devDependencies": {
-    "@types/react": "~19.1.10",
+    "@types/react": "~19.2.0",
     "typescript": "~5.9.2"
   }
 }

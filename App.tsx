@@ -14,7 +14,8 @@ type Block = { id: string; type: 'paragraph' | 'image' | 'table' | 'graph'; text
 type Note = { id: string; title: string; blocks: Block[]; updatedAt: number; pinned?: boolean };
 type Task = { id: string; title: string; dueAt?: number; done: boolean; notificationId?: string };
 type Filter = 'All' | 'Notes' | 'Tasks';
-const STORAGE = '@stillnote/data-v1';
+const STORAGE = '@notica/data-v1';
+const LEGACY_STORAGE = '@stillnote/data-v1';
 const COLORS = { bg: '#F7F6F2', card: '#FFFFFF', ink: '#25251F', secondary: '#818078', muted: '#A6A49B', line: '#EAE8E1', green: '#4C6956', pale: '#E8EEE8', peach: '#F7E9DF', yellow: '#F4F0E2', blue: '#E8EDF1' };
 const uid = () => Math.random().toString(36).slice(2, 10);
 const initialNotes: Note[] = [
@@ -53,8 +54,14 @@ export default function App() {
   useEffect(() => {
     (async () => {
       try {
-        const raw = await AsyncStorage.getItem(STORAGE);
-        if (raw) { const data = JSON.parse(raw); setNotes(data.notes ?? initialNotes); setTasks(data.tasks ?? initialTasks); }
+        const raw = await AsyncStorage.getItem(STORAGE) ?? await AsyncStorage.getItem(LEGACY_STORAGE);
+        if (raw) {
+          const data = JSON.parse(raw);
+          setNotes(data.notes ?? initialNotes);
+          setTasks(data.tasks ?? initialTasks);
+          await AsyncStorage.setItem(STORAGE, raw);
+          await AsyncStorage.removeItem(LEGACY_STORAGE);
+        }
         if (Platform.OS !== 'web') {
           await Notifications.setNotificationChannelAsync('tasks', { name: 'Task reminders', importance: Notifications.AndroidImportance.DEFAULT });
         }
@@ -115,7 +122,7 @@ export default function App() {
       </ScrollView>
       <Modal transparent animationType="slide" visible={insertModal} onRequestClose={() => setInsertModal(false)}><Pressable style={s.modalShade} onPress={() => setInsertModal(false)}><Pressable style={[s.sheet, { paddingBottom: 34 }]} onPress={e => e.stopPropagation()}><View style={s.sheetHandle} /><Text style={s.sheetTitle}>Add a little something</Text><Text style={s.sheetSub}>Make this note your own.</Text>{([['image', 'Image', 'Add a photo from your library'], ['table', 'Table', 'Organize details in rows'], ['graph', 'Graph', 'A simple visual for your ideas']] as const).map(([type, label, sub]) => <Pressable key={type} style={s.insertRow} onPress={() => addBlock(type)}><View style={s.insertIcon}><Icon name={type === 'image' ? 'image' : type === 'table' ? 'grid' : 'bar-chart-2'} size={18} color={COLORS.green} /></View><View><Text style={s.insertLabel}>{label}</Text><Text style={s.insertSub}>{sub}</Text></View><Icon name="chevron-right" size={17} color={COLORS.muted} /></Pressable>)}</Pressable></Pressable></Modal>
     </KeyboardAvoidingView> : <>
-      <View style={s.header}><View style={s.brand}><View style={s.brandIcon}><Icon name="feather" size={17} color={COLORS.green} /></View><Text style={s.brandName}>stillnote</Text></View><Pressable style={s.profileButton}><Text style={s.profileInitial}>A</Text></Pressable></View>
+      <View style={s.header}><View style={s.brand}><View style={s.brandIcon}><Icon name="feather" size={17} color={COLORS.green} /></View><Text style={s.brandName}>Notica</Text></View><Pressable style={s.profileButton}><Text style={s.profileInitial}>A</Text></Pressable></View>
       <ScrollView contentContainerStyle={s.homeContent} keyboardShouldPersistTaps="handled">
         <Text style={s.eyebrow}>YOUR QUIET CORNER</Text><Text style={s.greeting}>A little room{'\n'}to think.</Text><Text style={s.greetingSub}>Good to see you. What’s on your mind?</Text>
         <View style={s.searchBox}><Icon name="search" size={17} color={COLORS.secondary} /><TextInput value={query} onChangeText={setQuery} placeholder="Find a thought or a task..." placeholderTextColor={COLORS.muted} style={s.searchInput} returnKeyType="search" />{query ? <Pressable onPress={() => setQuery('')}><Icon name="x-circle" size={16} color={COLORS.secondary} /></Pressable> : null}</View>
