@@ -2,7 +2,9 @@
   "name": "notica",
   "version": "1.0.0",
   "private": true,
-  "engines": { "node": ">=22.13.0 <23 || >=24.3.0 <25 || >=26.0.0" },
+  "engines": {
+    "node": ">=22.13.0 <23 || >=24.3.0 <25 || >=26.0.0"
+  },
   "main": "node_modules/expo/AppEntry.js",
   "scripts": {
     "start": "expo start",
@@ -14,10 +16,14 @@
   "dependencies": {
     "@expo/vector-icons": "^15.0.3",
     "@react-native-async-storage/async-storage": "^2.2.0",
+    "@supabase/supabase-js": "^2.120.0",
     "expo": "~58.0.0",
     "expo-image-picker": "~58.0.10",
+    "expo-linking": "~58.0.17",
     "expo-notifications": "~58.1.11",
+    "expo-sqlite": "~58.0.18",
     "expo-status-bar": "~58.0.6",
+    "expo-web-browser": "~58.1.0",
     "react": "19.3.0",
     "react-native": "0.88.0",
     "react-native-safe-area-context": "~5.11.1",
