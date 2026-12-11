@@ -15,7 +15,10 @@
       "package": "com.notica.app",
       "adaptiveIcon": {
         "backgroundColor": "#F7F6F2"
-      }
+      },
+      "permissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "plugins": [
       "expo-notifications",
@@ -27,6 +30,11 @@
       ],
       "expo-sqlite",
       "expo-web-browser"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "e2a3c73f-88d6-4ea7-8b15-a257704222a3"
+      }
+    }
   }
 }
