@@ -25,6 +25,22 @@ In the Supabase dashboard, enable email authentication and Google under **Authen
 
 After configuring Supabase, restart Expo. Email/password account creation and login are available from the profile icon. Google OAuth and email confirmation redirects need a development build with the `notica` URL scheme; Expo Go does not support testing custom OAuth redirects. Rebuild the native app after adding the scheme.
 
+## Share an Android preview
+
+The repository includes an EAS Build preview profile that creates an installable Android APK. Set up an [Expo account](https://expo.dev/signup), then from the project directory run:
+
+```sh
+npx eas-cli login
+npx eas-cli build:configure
+npx eas-cli build --profile preview --platform android
+```
+
+The first build may ask EAS to create the Android signing key; accept the managed credentials option. When the build finishes, share the build page or APK link with testers. They can install the APK on Android; Android may ask them to allow installation from their browser. This preview is for testing and does not publish the app to Google Play.
+
+Add `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` as EAS environment variables for the build environment before building if testers should be able to sign in. These values are included in the app, so use only the Supabase publishable key, never a service-role key. Configure Supabase's allowed redirect URLs for `notica://auth/callback` and complete the Google OAuth provider setup before expecting sign-in to work.
+
+For iPhone testers, use an iOS internal build or TestFlight. Internal iOS builds require Apple signing and registered tester devices; TestFlight requires an Apple Developer account and an App Store Connect upload.
+
 ## What’s inside
 
 - Create, edit, search, and locally save notes and tasks.
